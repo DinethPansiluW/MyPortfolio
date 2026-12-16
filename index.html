@@ -1,115 +1,68 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dineth Pansilu – Software Projects</title>
 <meta name="claude:search" content="Portfolio of Dineth Pansilu showing free Windows, Android and network utilities he built, such as Windows Easy Manager, Task Player, V2Ray DP, MediaMorph, PulseKey and Bolt Share. Each card has the app logo and a GitHub repository link. Colorful dark design with animated logos.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b0deff"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4fb;--card:#ffffffcc;--tx:#17142a;--mu:#5e5a78;--bd:#17142a1a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a16;--card:#17132a99;--tx:#f4f1ff;--mu:#a9a3c9;--bd:#ffffff1c}}
-:root[data-theme="dark"]{--bg:#0c0a16;--card:#17132a99;--tx:#f4f1ff;--mu:#a9a3c9;--bd:#ffffff1c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:dr 22s ease-in-out infinite alternate}
-.aur i:nth-child(1){background:#ff5a8a;top:-18%;left:-10%}
-.aur i:nth-child(2){background:#7c5cff;top:10%;right:-18%;animation-delay:-6s}
-.aur i:nth-child(3){background:#22d3a0;bottom:-25%;left:15%;animation-delay:-11s}
-.aur i:nth-child(4){background:#ffb020;bottom:-10%;right:5%;width:30vmax;height:30vmax;animation-delay:-3s}
-@keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+:root{--ink:#0a192b;--blue:#135ec7;--quiet:#49617b;--paper:#f8fbff;--pale:#eaf3ff;--line:#d9e5f3;--shadow:0 15px 48px -19px #10386632,0 2px 6px #19335805;--bg:var(--paper);--card:#ffffffb8;--tx:var(--ink);--mu:var(--quiet);--bd:var(--line);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.aur{position:absolute;top:0;left:0;right:0;height:min(112vh,1000px);z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#b0deff 0,#cfeaff 30%,#e9f5ff 62%,var(--paper) 100%)}
+.aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:dr 22s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:#ffffff;top:-22%;left:-12%}
+.aur i:nth-child(2){background:#7cc0ff;top:-6%;right:-18%;animation-delay:-6s;opacity:.4}
+.aur i:nth-child(3){background:#e4f4ff;top:28%;left:22%;animation-delay:-11s}
+@keyframes dr{to{transform:translate(8vmax,4vmax) scale(1.15)}}
 .w{max-width:1120px;margin:auto;padding:0 20px}
-header.w{padding:clamp(72px,14vh,130px) 20px 20px}
-h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.04;margin:0 0 18px;letter-spacing:-.03em}
-h1 span{display:inline-block;background:linear-gradient(100deg,#ff5a8a,#ffb020,#22d3a0,#7c5cff,#ff5a8a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+.mast{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,box-shadow .25s}
+.mast.fr{background:#f7fcffe8;-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);box-shadow:0 1px #14384a10}
+.mr{width:min(90%,1376px);margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px;transition:height .25s}
+.fr .mr{height:68px}
+.wm{justify-self:start;font-weight:800;font-size:21px;letter-spacing:-.05em;color:var(--ink);text-decoration:none}
+.mast nav{display:flex;align-items:center;gap:clamp(19px,2.75vw,46px)}
+.mast nav a{font-weight:600;font-size:14px;padding-block:12px;color:var(--ink);text-decoration:none;transition:color .2s}
+.mast nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 25px;border-radius:99px;background:var(--ink);color:#fff;font:600 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 6px 18px #13345f20,inset 0 1px 1px #ffffff38;transition:transform .24s,box-shadow .24s,background .24s}
+.btn:hover{transform:translateY(-2px);background:#102e50;box-shadow:0 8px 22px #0a2f5740}
+.btn.sm{justify-self:end;height:42px;padding:0 19px;font-size:14px}
+.btn.ghost{color:var(--ink);background:#ffffff75;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #fff9;box-shadow:none}
+.btn.ghost:hover{background:#fffd;transform:translateY(-2px)}
+header.w{padding-top:clamp(120px,19vh,180px);padding-bottom:20px;text-align:center}
+h1{font-weight:700;font-size:clamp(2.7rem,7vw,6rem);line-height:1.09;margin:0 auto;letter-spacing:-.063em}
+h1 span{display:inline-block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:.92em;letter-spacing:-.05em;background:linear-gradient(100deg,#0f4fb0,#3694fc,#135ec7,#0f4fb0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 9s linear infinite}
 @keyframes sh{to{background-position:-300% 0}}
-header p{max-width:560px;color:var(--mu);font-size:1.1rem;margin:0 0 26px}
-.btn{display:inline-block;padding:12px 24px;border-radius:14px;background:var(--tx);color:var(--bg);text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 10px 30px #ff5a8a55}
-.hi>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}.hi>*:nth-child(2){animation-delay:.12s}.hi>*:nth-child(3){animation-delay:.24s}
+header p{max-width:555px;margin:18px auto 0;color:#263f55;font-size:clamp(17px,1.35vw,21px);letter-spacing:-.02em;font-weight:500;line-height:1.55;text-wrap:balance}
+.acts{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hi>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}.hi>*:nth-child(2){animation-delay:.1s}.hi>*:nth-child(3){animation-delay:.2s}.hi>*:nth-child(4){animation-delay:.3s}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
-.mq{overflow:hidden;margin:34px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.tr{display:flex;gap:22px;width:max-content;animation:mq 38s linear infinite;padding:8px 0}
-.mq.r .tr{animation-direction:reverse;animation-duration:46s}
-.tr img{width:64px;height:64px;border-radius:16px;object-fit:cover;animation:fl 4s ease-in-out infinite;box-shadow:0 8px 24px #0003}
-.tr img:nth-child(odd){animation-delay:-2s}
-@keyframes mq{to{transform:translateX(-50%)}}@keyframes fl{50%{transform:translateY(-8px) rotate(3deg)}}
-.f{display:flex;gap:8px;flex-wrap:wrap;margin:38px 0 22px}
-.f button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 18px;border-radius:12px;cursor:pointer;font:600 .92rem "DM Sans",sans-serif;transition:.2s}
-.f button:hover{transform:translateY(-2px)}
-.f button.on{background:var(--tx);color:var(--bg)}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding-bottom:70px}
-.c{--a:#7c5cff;position:relative;overflow:hidden;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s,box-shadow .3s;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*50ms)}
-.c::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--a) 30%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
-.c:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 18px 40px -12px color-mix(in srgb,var(--a) 60%,transparent)}
+.sech{margin:0;color:var(--ink);font-size:clamp(34px,4.6vw,66px);line-height:1.12;font-weight:700;letter-spacing:-.058em;text-align:center;text-wrap:balance}
+.sech em{margin-left:.035em;font-family:Georgia,"Times New Roman",serif;font-size:1.1em;font-weight:400;letter-spacing:-.056em;color:var(--blue)}
+#projects{padding-top:clamp(56px,8vw,100px)}
+.f{display:flex;flex-wrap:wrap;justify-content:center;width:-moz-fit-content;width:fit-content;max-width:100%;margin:30px auto 36px;background:#e7eef7;border-radius:40px;padding:5px}
+.f button{border:0;background:transparent;color:var(--ink);padding:13px 20px;border-radius:30px;cursor:pointer;font:600 14px "Plus Jakarta Sans",sans-serif;transition:background .2s,color .2s,box-shadow .2s}
+.f button:hover{background:#fff9}
+.f button.on{background:#fff;color:var(--blue);box-shadow:0 2px 6px #23466b18}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding-bottom:90px}
+.c{--a:#135ec7;position:relative;overflow:hidden;background:#ffffffb8;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow),inset 0 1px #fff;transition:transform .3s,border-color .3s,box-shadow .3s;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*50ms);cursor:pointer}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--a) 13%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.c:hover{transform:translateY(-6px);border-color:#aacdf5;box-shadow:0 24px 52px -20px #1038664d,inset 0 1px #fff}
 .c:hover::before{opacity:1}
 .c img{width:60px;height:60px;border-radius:16px;object-fit:cover;transition:transform .4s cubic-bezier(.3,1.6,.5,1);position:relative}
-.c:hover img{transform:scale(1.14) rotate(-6deg)}
+.c:hover img{transform:scale(1.12) rotate(-5deg)}
 .t{font-size:.82rem;font-weight:700;color:var(--a);position:relative}
-.c h3{font-family:Sora,sans-serif;margin:0;font-size:1.15rem;position:relative}
-.c p{margin:0;color:var(--mu);font-size:.94rem;flex:1;position:relative}
-.c a{position:relative;color:var(--tx);font-weight:700;font-size:.86rem;text-decoration:none;word-break:break-all;border-bottom:2px solid var(--a);padding-bottom:2px;align-self:flex-start}
-.c a:hover{color:var(--a)}
-footer{text-align:center;color:var(--mu);padding:32px 0;border-top:1px solid var(--bd);font-size:.9rem}
-a:focus-visible,button:focus-visible{outline:3px solid #7c5cff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-.c{cursor:pointer}
-.rv{opacity:0}
+.c h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.03em;position:relative}
+.c p{margin:0;color:var(--quiet);font-size:.94rem;flex:1;position:relative}
 .cf{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
-.more{font-size:.86rem;font-weight:700;color:var(--mu)}
-.gh{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 58%,#1a1030),color-mix(in srgb,var(--a) 38%,#1a1030));color:#fff;font-weight:700;font-size:.86rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.c a.gh{border:0;padding:9px 16px;color:#fff;align-self:auto}
-.c a.gh:hover,.gh:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px -6px var(--a)}
-.mono{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 45%,#000));color:#fff;font:800 1.6rem Sora,sans-serif;position:relative}
-#d{position:fixed;inset:0;z-index:50;overflow:auto;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));animation:op .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes op{from{opacity:0;transform:translateY(40px) scale(.98)}}
-#d[hidden]{display:none}
-.dw{max-width:760px;margin:auto}
-.bk{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 16px;font:600 .92rem "DM Sans",sans-serif;cursor:pointer;margin-bottom:28px}
-.dh{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.dh img,.dh .mono{width:92px;height:92px;border-radius:24px;object-fit:cover;box-shadow:0 14px 40px -10px var(--a);font-size:2.6rem}
-.dh .t{font-size:.9rem;font-weight:700;color:var(--a)}
-.dh h2{font:800 clamp(1.8rem,5vw,2.6rem) Sora,sans-serif;margin:2px 0;letter-spacing:-.02em}
-.dh p{margin:0;color:var(--mu)}
-.act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
-.gh.big{padding:13px 24px;font-size:1rem;border-radius:14px}
-.url{color:var(--mu);font-size:.88rem;word-break:break-all}
-#d h3{font:700 1.15rem Sora,sans-serif;margin:34px 0 12px}
-.lg{font-size:1.06rem;max-width:64ch;margin:0}
-#d ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-#d li{position:relative;padding:13px 16px 13px 46px;background:var(--card);border:1px solid var(--bd);border-radius:14px;animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*60ms + 150ms)}
-#d li::before{content:"";position:absolute;left:16px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 25%,transparent)}
-.get{margin-top:34px;padding:22px;border-radius:20px;border:1px solid var(--a);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--a) 12%,transparent)}
+.more{font-size:.86rem;font-weight:650;color:var(--quiet)}
+.gh{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:650;font-size:.86rem;text-decoration:none;box-shadow:0 6px 18px #13345f20,inset 0 1px 1px #ffffff38;transition:transform .2s,box-shadow .2s,background .2s}
+.gh:hover,.c a.gh:hover{color:#fff;background:#102e50;transform:translateY(-2px);box-shadow:0 8px 22px #0a2f5740}
+.c a.gh{position:relative;color:#fff;border:0;align-self:auto}
+.gh.big{padding:13px 26px;font-size:1rem}
+.mono{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 45%,#000));color:#fff;font:800 1.6rem "Plus Jakarta Sans",sans-serif;position:relative}
 .ch{display:flex;gap:14px;align-items:center;flex:1;position:relative}.ch>div{min-width:0}.c .ch h3{margin:0 0 4px}.c .ch p{flex:none;font-size:.9rem}.c img,.mono{flex:none}
-.gh,.c a.gh{background:color-mix(in srgb,var(--a) 9%,transparent);backdrop-filter:blur(12px) saturate(1.8);-webkit-backdrop-filter:blur(12px) saturate(1.8);border:1.5px solid var(--a);color:color-mix(in srgb,var(--a) 72%,var(--tx))}
-.gh:hover,.c a.gh:hover{color:color-mix(in srgb,var(--a) 72%,var(--tx));background:color-mix(in srgb,var(--a) 20%,transparent);filter:saturate(1.5) brightness(1.08);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent),0 12px 28px -8px var(--a)}
-.soc{padding-bottom:50px}
-.soc h2{font:800 1.5rem Sora,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.sl{--a:#7c5cff;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);color:var(--tx);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
-.sl:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 14px 30px -12px var(--a)}
-.sl>div{min-width:0}
-.si{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.sl:hover .si{transform:rotate(-8deg) scale(1.1)}
-.sl b{display:block;font-family:Sora,sans-serif;font-size:1rem}
-.sl small{color:var(--mu);font-size:.86rem}
-.sx{margin-left:auto;color:var(--mu);flex:none}.sx svg{width:18px;height:18px}
-.c img.full,.gi img.full,.dh img.full{border-radius:0;object-fit:contain;box-shadow:none;background:none;filter:drop-shadow(0 8px 16px color-mix(in srgb,var(--a) 38%,transparent))}
-.dh img.full{width:100px;height:100px}
-.dt .t{display:flex;flex-wrap:wrap;gap:8px}
-.pc{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);font:700 .85rem "DM Sans",sans-serif;white-space:nowrap}
-.pc svg{width:16px;height:16px;flex:none}
-@media (max-width:820px),(hover:none){
-.aur i{filter:none!important;animation:none!important;border-radius:0!important;opacity:.5;background:radial-gradient(closest-side,var(--k),transparent)!important}
-.aur i:nth-child(1){--k:#ff5a8a}.aur i:nth-child(2){--k:#7c5cff}.aur i:nth-child(3){--k:#22d3a0}.aur i:nth-child(4){--k:#ffb020}
-.c,.gi,.sl,.gh,.c a.gh,#d{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#d{background:var(--bg)!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-h1 span{animation:none!important;background-position:0 0!important}
-.tr img{animation:none!important}
-.c{transition:none}
-.c:hover,.gi:hover,.sl:hover{transform:none}
-.c:hover img,.gi:hover img{transform:none}
-}
-.pf{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);line-height:0;vertical-align:middle}
+.c img.full,.gi img.full,.dh img.full{border-radius:0;object-fit:contain;box-shadow:none;background:none;filter:drop-shadow(0 8px 14px color-mix(in srgb,var(--a) 28%,transparent))}
+.pf{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:var(--pale);color:var(--blue);line-height:0;vertical-align:middle}
 .pf i{display:inline-flex}.pf svg{width:14px;height:14px}
 .c>.pf{position:absolute;top:14px;right:14px;z-index:2}
 .pf.in{margin-right:8px;padding:6px 10px}.pf.in svg{width:16px;height:16px}
@@ -118,31 +71,77 @@ h1 span{animation:none!important;background-position:0 0!important}
 .grp:hover{transform:none}
 .grp h3,.grp p{position:relative}
 .gt{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:10px}
-.gi{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 16px;border-radius:18px;border:1px solid var(--bd);background:color-mix(in srgb,var(--a) 8%,transparent);transition:transform .25s,border-color .25s,box-shadow .25s}
-.gi:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 14px 28px -12px var(--a)}
-.gi b{font-family:Sora,sans-serif;font-size:1.05rem}
-.gi img{width:64px;height:64px}
+.gi{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 16px;border-radius:20px;border:1px solid var(--line);background:#ffffff9e;box-shadow:0 8px 24px -14px #10386640;transition:transform .25s,border-color .25s,box-shadow .25s}
+.gi:hover{transform:translateY(-4px);border-color:#aacdf5;box-shadow:0 16px 30px -14px #10386655}
+.gi b{font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.gi img{width:64px;height:64px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .gi:hover img{transform:scale(1.12) rotate(-6deg)}
-.dw{max-width:920px}
+.rv{opacity:0}
+#d{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(180deg,#e2f3ffee,#f8fbfff4 45%);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));animation:op .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes op{from{opacity:0;transform:translateY(40px) scale(.98)}}
+#d[hidden]{display:none}
+.dw{max-width:920px;margin:auto}
+.bk{border:1px solid var(--line);background:#ffffffb8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-radius:99px;padding:10px 18px;font:600 .92rem "Plus Jakarta Sans",sans-serif;cursor:pointer;margin-bottom:28px;transition:background .2s,border-color .2s}
+.bk:hover{background:#fff;border-color:#aacdf5}
+.dh{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dh img,.dh .mono{width:92px;height:92px;border-radius:24px;object-fit:cover;box-shadow:0 14px 40px -12px color-mix(in srgb,var(--a) 55%,transparent);font-size:2.6rem}
+.dh img.full{width:100px;height:100px}
 .dt{flex:1;min-width:220px}
-.dh .gh.big{margin-left:auto;padding:18px 36px;font-size:1.2rem;border-radius:18px}
+.dt .t{display:flex;flex-wrap:wrap;gap:8px}
+.pc{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:var(--pale);color:var(--blue);font:700 .85rem "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.pc svg{width:16px;height:16px;flex:none}
+.dh h2{font:700 clamp(1.8rem,5vw,2.8rem) "Plus Jakarta Sans",sans-serif;margin:6px 0 2px;letter-spacing:-.05em}
+.dh p{margin:0;color:var(--quiet)}
+.dh .gh.big{margin-left:auto;padding:18px 36px;font-size:1.2rem}
+#d h3{font:700 1.2rem "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;margin:34px 0 12px}
+.lg{font-size:1.06rem;max-width:64ch;margin:0;color:#263f55}
 .lg+.lg{margin-top:12px}
-#d li b{display:block;font-family:Sora,sans-serif;font-size:1rem;margin-bottom:2px}
-#d li span{color:var(--mu);font-size:.95rem}
-.kid{margin-top:26px;padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--a) 12%,var(--card));border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
-.kid b{display:block;font:700 .85rem Sora,sans-serif;color:var(--a);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.kid p{margin:0;font-size:1.15rem;line-height:1.55}
+#d ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+#d li{position:relative;padding:13px 16px 13px 46px;background:#ffffffcc;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px -16px #10386640;animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*60ms + 150ms)}
+#d li::before{content:"";position:absolute;left:16px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 16%,transparent)}
+#d li b{display:block;font-size:1rem;margin-bottom:2px;letter-spacing:-.02em}
+#d li span{color:var(--quiet);font-size:.95rem}
+.kid{margin-top:26px;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#e4f1ff,#f1f8ff);border:1px solid #aacdf5}
+.kid b{display:block;font:700 .85rem "Plus Jakarta Sans",sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kid p{margin:0;font-size:1.15rem;line-height:1.55;color:var(--ink)}
 #d ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
 #d ol.steps li{counter-increment:s;padding:13px 16px 13px 56px}
-#d ol.steps li::before{content:counter(s);width:28px;height:28px;margin-top:-14px;left:14px;box-shadow:none;display:grid;place-items:center;font:700 .9rem Sora,sans-serif;color:#0b0f1a}
+#d ol.steps li::before{content:counter(s);width:28px;height:28px;margin-top:-14px;left:14px;box-shadow:none;display:grid;place-items:center;font:700 .9rem "Plus Jakarta Sans",sans-serif;color:#fff}
+.soc{padding-bottom:60px;padding-top:20px}
+.soc .sech{margin-bottom:34px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sl{--a:#135ec7;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:#ffffffb8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sl:hover{transform:translateY(-3px);border-color:#aacdf5;box-shadow:0 18px 36px -16px #1038664d}
+.sl>div{min-width:0}
+.si{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--blue);background:var(--pale);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sl:hover .si{transform:rotate(-8deg) scale(1.1)}
+.sl b{display:block;font-weight:700;font-size:1rem;letter-spacing:-.02em}
+.sl small{color:var(--quiet);font-size:.86rem}
+.sx{margin-left:auto;color:var(--quiet);flex:none}.sx svg{width:18px;height:18px}
+footer{text-align:center;color:var(--quiet);padding:32px 0;border-top:1px solid var(--line);font-size:.9rem}
+a:focus-visible,button:focus-visible{outline:3px solid #3694fc;outline-offset:3px}
+@media(max-width:700px){.mr{display:flex;justify-content:space-between;height:70px;gap:12px}.mast nav{display:none}.fr .mr{height:62px}.btn.sm{height:38px;padding:0 15px;font-size:13px}.f{border-radius:24px}.f button{padding:10px 14px;font-size:13px}h1 span{font-size:.9em}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:820px),(hover:none){
+.aur i{filter:none!important;animation:none!important;border-radius:0!important;opacity:.55;background:radial-gradient(closest-side,var(--k),transparent)!important}
+.aur i:nth-child(1){--k:#ffffff}.aur i:nth-child(2){--k:#7cc0ff}.aur i:nth-child(3){--k:#e4f4ff}
+.c,.gi,.sl,.bk,#d{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.c{background:#ffffffe6}
+#d{background:var(--paper)!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+h1 span{animation:none!important;background-position:0 0!important}
+.c{transition:none}
+.c:hover,.gi:hover,.sl:hover{transform:none}
+.c:hover img,.gi:hover img{transform:none}
+}
 </style></head><body>
-<div class="aur"><i></i><i></i><i></i><i></i></div>
-<header class="w"><div class="hi">
-<h1>Dineth Pansilu<br><span>builds tools that make tech easy.</span></h1>
+<div class="aur"><i></i><i></i><i></i></div>
+<div class="mast" id="mast"><div class="mr"><a class="wm" href="#top">Dineth Pansilu</a><nav><a href="#projects">Projects</a><a href="#connect">Connect</a></nav><a class="btn sm" href="https://github.com/dinethpansiluw" target="_blank" rel="noopener">GitHub</a></div></div>
+<header class="w" id="top"><div class="hi">
+<h1><span>builds tools that make tech easy.</span></h1>
 <p>Free Windows, Android and network apps I designed and built. Pick one and install it straight from GitHub.</p>
-<a class="btn" href="https://github.com/dinethpansiluw" target="_blank" rel="noopener">Visit my GitHub</a></div></header>
-<div class="w"><div class="f" id="f"></div><div class="g" id="g"></div></div>
-<section class="w soc"><h2>Connect with me</h2><div class="sg" id="sg"></div></section>
+<div class="acts"><a class="btn" href="#projects">Browse apps</a><a class="btn ghost" href="https://github.com/dinethpansiluw" target="_blank" rel="noopener">Visit my GitHub</a></div></div></header>
+<div class="w" id="projects"><h2 class="sech">Free apps, <em>ready to install.</em></h2><div class="f" id="f"></div><div class="g" id="g"></div></div>
+<section class="w soc" id="connect"><h2 class="sech">Connect <em>with me.</em></h2><div class="sg" id="sg"></div></section>
 <footer>© 2026 Dineth Pansilu. Made with care in Sri Lanka.</footer>
 <div id="d" hidden tabindex="-1" role="dialog" aria-modal="true"></div>
 <script>
@@ -164,9 +163,9 @@ var PW='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d=
 function pf(p,c){var k=PL[p[0]]||"w",h="",n=[];if(k.indexOf("w")>-1){h+='<i title="Windows">'+PW+'</i>';n.push("Windows")}if(k.indexOf("a")>-1){h+='<i title="Android">'+PA+'</i>';n.push("Android")}return '<span class="pf'+(c||"")+'" role="img" aria-label="Available for '+n.join(" and ")+'" title="'+n.join(" + ")+'">'+h+'</span>'}
 function pc(p){return (PL[p[0]]||"w").split("").map(function(c){return '<span class="pc">'+(c=="w"?PW+"Windows":PA+"Android")+'</span>'}).join("")}
 var M={"V2Ray DP":["Windows","Android"],"Bolt Share":["Windows","Android"]};
-function show(c){g.innerHTML="";var n=0;if(c=="All"||c=="Windows"){var q=document.createElement("div");q.className="c grp";q.style.setProperty("--n",n++);q.innerHTML=pf(["Shutdown"])+'<h3>Shutdown, Restart, Sleep and Hibernate Countdown</h3><p>Four simple power tools. Each one runs a countdown before it acts.</p><div class="gt">'+G.map(function(nm){var z=P.filter(function(x){return x[0]==nm})[0];return '<div class="gi" style="--a:'+z[3]+'">'+logo(z)+'<b>'+z[0]+'</b>'+btn(z,"")+'</div>'}).join("")+'</div>';g.appendChild(q)}P.forEach(function(p){if(c!="All"&&p[2]!=c&&(M[p[0]]||[]).indexOf(c)<0)return;
+function show(c){g.innerHTML="";var n=0;if(c=="All"||c=="Windows"){var q=document.createElement("div");q.className="c grp";q.style.setProperty("--n",n++);q.innerHTML=pf(["Shutdown"])+'<h3>Shutdown, Restart, Sleep and Hibernate Countdown</h3><p>Four simple power tools. Each one runs a countdown before it acts.</p><div class="gt">'+G.map(function(nm){var z=P.filter(function(x){return x[0]==nm})[0];return '<div class="gi" style="--a:#135ec7">'+logo(z)+'<b>'+z[0]+'</b>'+btn(z,"")+'</div>'}).join("")+'</div>';g.appendChild(q)}P.forEach(function(p){if(c!="All"&&p[2]!=c&&(M[p[0]]||[]).indexOf(c)<0)return;
 if(G.indexOf(p[0])>-1)return;
-var e=document.createElement("div");e.className="c";e.tabIndex=0;e.setAttribute("role","link");e.setAttribute("aria-label",p[0]+" details");e.style.setProperty("--a",p[3]);e.style.setProperty("--n",n++);
+var e=document.createElement("div");e.className="c";e.tabIndex=0;e.setAttribute("role","link");e.setAttribute("aria-label",p[0]+" details");e.style.setProperty("--a","#135ec7");e.style.setProperty("--n",n++);
 e.innerHTML=pf(p)+'<div class="ch" style="padding-right:'+((PL[p[0]]||"w").length>1?66:42)+'px">'+logo(p)+'<div><h3>'+p[0]+'</h3><p>'+p[4]+'</p></div></div><div class="cf">'+btn(p,"")+'<span class="more">See details</span></div>';
 e.onclick=function(){openP(p)};
 e.onkeydown=function(k){if(k.key=="Enter"&&k.target==e){openP(p)}};
@@ -179,7 +178,7 @@ show("All");
 var X={"WindowsEasyManager": {"kid": "Imagine a big remote control with 29 buttons. Each button opens a helpful tool for your computer: turn it off, switch Wi-Fi, change the screen and more. Instead of hunting for these tools all over Windows, you find them all on ONE screen and just press Run.", "eg": "You want to turn Wi-Fi off, then put the PC to sleep. Open Windows Easy Manager, press Run on Wi-Fi ON OFF, then press Run on Sleep. You can even place your favourite tools on the desktop as shortcuts with one switch.", "steps": ["Open Windows Easy Manager. The Dashboard shows all 29 tools, and each one says \"Target found\" when it is ready.", "Press Run next to any tool to start it. Use the search box to find a tool fast.", "Want a tool on your desktop? Turn on its Create Shortcut switch and press Apply Shortcuts."], "who": "Anyone who wants Windows tools in one tidy place, from beginners to people who set up many PCs.", "w": [["Dashboard", "The main screen that lists all the tools, like a control room."], ["Shortcut", "A small icon on your desktop that opens a tool with one click."], ["Wi-Fi SSID", "The name of your Wi-Fi network, for example the name you see when you connect."], ["Windows Defender", "The security guard built into Windows that protects against viruses."], ["Firewall", "A wall that blocks unwanted visitors from reaching your computer through the internet."], ["Duplicate / Extend", "Ways to show your screen on a second monitor: show the same picture, or make the screen bigger."]]}, "WiFiOFFScheduler": {"kid": "It is like a light switch with a timer. You can flip the switch yourself to turn your Wi-Fi on or off (or toggle it), or you can set a time and it switches by itself.", "eg": "You don't want Wi-Fi running all night. Set it to switch off at 11 PM and on again at 6 AM. No need to remember.", "steps": ["Download and open the app.", "Use the switch to turn Wi-Fi On, Off or Toggle it, or pick a time to schedule it.", "Relax. The app does the rest."], "who": "People who want to save battery, limit night-time internet, or just avoid clicking through network settings."}, "StartupSettings": {"kid": "When you buy a new phone you set it up first. A fresh Windows needs the same setup, and this app lets you do that setup quickly, from one place.", "eg": "You just installed Windows. Instead of opening Settings again and again, you open Startup Settings and change the important things one after another.", "steps": ["Install Windows on your PC.", "Open Startup Settings.", "Go through the settings and change what you like."], "who": "Anyone who installs or resets Windows, and technicians who set up many PCs."}, "UnwantedServicesManager": {"kid": "Windows has many little helpers working in the background, and you don't need all of them. This app shows the helpers you can safely switch off, sorted into neat groups.", "eg": "Your PC has helpers for things you never use. You look in the right category, switch them off, and your PC has less to carry.", "steps": ["Open the app.", "Browse the categories to find the services you don't need.", "Switch them off (or back on) with one click."], "who": "People who want a tidier, lighter Windows without digging through hard Windows tools.", "w": [["Service", "A small program that runs in the background without a window, like a helper behind the scenes."], ["Disable", "Turn something off so it stops running."]]}, "ScheduleShutdown": {"kid": "It is an alarm clock for your computer. Instead of waking you up, it tells your PC to turn off, restart, sleep, hibernate or lock at the time you choose.", "eg": "You are downloading a big movie at night and you want to sleep. Set a 2-hour countdown. When the download is done, the PC shuts itself down.", "steps": ["Choose an action: shutdown, restart, sleep, hibernate or lock.", "Choose Countdown (for example 30 minutes) or an exact date and time.", "Start it. The PC does the action when the time comes."], "who": "Students, gamers, and anyone who leaves the PC running for a download or a task.", "w": [["Sleep", "The PC rests with the screen off but wakes up fast."], ["Hibernate", "The PC saves your work and turns off fully, then brings it back later."], ["Lock", "The screen is locked, so a password is needed to come back."]]}, "PowerSettingManager": {"kid": "It is a remote control for your computer's energy and buttons. You decide when it sleeps, what happens when you close the lid, and what the power button does.", "eg": "You want your laptop to keep working when you close the lid. Or you want the power button to put it to sleep instead of shutting it down. You set it here in seconds.", "steps": ["Open the app.", "Pick a setting, such as sleep time, lid close or power button.", "Choose what you want. Done."], "who": "Laptop users and anyone who wants better control over battery and sleep.", "w": [["Lid close", "What happens when you shut the laptop cover."], ["Hard disk timeout", "How long before the hard disk rests when you are not using it."]]}, "BlackScreenKeeper": {"kid": "It makes your screen go completely dark, like closing your eyes, but your computer stays awake and keeps working.", "eg": "You are downloading a big file overnight. A bright screen wastes power and annoys you, but if the PC sleeps, the download stops. Black Screen Keeper gives you a dark screen and a PC that keeps downloading.", "steps": ["Start your download or task.", "Launch Black Screen Keeper. The screen turns black.", "Come back later. Your PC never went to sleep."], "who": "Anyone who downloads, uploads or runs long tasks while away."}, "Shutdown": {"kid": "One button, one job: turn the computer off after a countdown, like a timer on an oven.", "eg": "Start a 10-minute countdown, put your things away, and the PC turns off by itself.", "steps": ["Open the tool.", "Set the countdown.", "Start. The PC shuts down when it reaches zero."], "who": "Anyone who wants a simple, no-fuss shutdown timer."}, "Restart": {"kid": "One button, one job: restart the computer after a countdown.", "eg": "An update needs a restart, but you want to finish your work first. Set a countdown and carry on.", "steps": ["Open the tool.", "Set the countdown.", "Start. The PC restarts when it reaches zero."], "who": "Anyone who wants a simple restart timer."}, "Sleep": {"kid": "One button, one job: put the computer to sleep after a countdown.", "eg": "You are about to leave the room. Start a countdown and the PC will go to sleep for you.", "steps": ["Open the tool.", "Set the countdown.", "Start. The PC sleeps when it reaches zero."], "who": "Anyone who wants a simple sleep timer.", "w": [["Sleep", "The PC rests with the screen off and wakes up fast when you touch it."]]}, "Hibernate": {"kid": "One button, one job: save everything and switch the computer off deeply after a countdown, so you can continue exactly where you stopped.", "eg": "You must leave for the day but your files and tabs are open. Hibernate saves them, and tomorrow you continue from the same place.", "steps": ["Open the tool.", "Set the countdown.", "Start. The PC hibernates when it reaches zero."], "who": "Anyone who wants to save power but keep their work.", "w": [["Hibernate", "The PC saves your open work, then turns off. When you start it again, everything is back."]]}, "TaskPlayer": {"kid": "It is a tiny music player that sits in the bar at the bottom of your screen, so your music is always close but never in the way.", "eg": "You are working on a document and want to skip a song. No need to open a big player. Press a shortcut key and the song changes.", "steps": ["Open Task Player and pick your music folder.", "The player appears in the taskbar and your songs are shown nicely.", "Control music with shortcut keys, and trim a song if you want."], "who": "Anyone who listens to music while working or studying.", "w": [["Taskbar", "The long bar at the bottom of the Windows screen."], ["Shortcut keys", "Keyboard buttons you press together to do something fast."]]}, "PulseKey": {"kid": "Imagine a remote control for your music that is always under your fingers. Press a key and the song pauses, skips or gets louder, even when the music player is hidden behind other windows.", "eg": "You are writing an essay while a song plays on Spotify. Someone starts talking to you. You press your pause shortcut right away, then press it again to continue, without leaving your document.", "steps": ["Open PulseKey and pick your player, or leave it on Auto (Smart Detect).", "Set the shortcut keys you like for play and pause, next, volume, like and more.", "Press your shortcuts any time. Your music reacts right away."], "who": "Anyone who listens to music while working, studying or gaming and wants quick control from the keyboard.", "w": [["Shortcut key", "A key or a group of keys pressed together to do something fast."], ["PWA", "A website installed as its own app window, for example from Chrome or Edge."], ["Smart Detect", "The app finds the running music player for you."]]}, "ScrollControl": {"kid": "It turns your mouse wheel into a volume knob. Roll the wheel over the bottom bar and the sound goes up or down.", "eg": "A video is too loud. Instead of searching for the volume icon, just put the mouse on the taskbar and scroll down.", "steps": ["Open Scroll Control.", "Choose whether scrolling changes volume or brightness.", "Scroll on the taskbar. Hold right-click while scrolling for the other one."], "who": "Anyone who changes volume or brightness often.", "w": [["Brightness", "How bright or dark the screen looks."]]}, "SpyRecorder": {"kid": "It is a video camera that films your computer screen instead of a person. And you can customize it: choose how you want the recording to look, just like adjusting the settings on a camera.", "eg": "You want to show a friend how to do something on the PC. Record your screen while you do it, then send them the video.", "steps": ["Open Spy Recorder.", "Customize the recording options the way you like (there are plenty of settings).", "Press record. Stop when you are done and save the video."], "who": "Teachers, students, gamers and anyone making tutorials."}, "v2rayDP": {"kid": "It builds a private, safe tunnel for your internet. This app connects that tunnel for you automatically so you never have to press anything.", "eg": "You connect to your Wi-Fi, and the private connection turns on by itself. It also starts when Windows starts. You can see how much data you used, and block ads too.", "steps": ["Install the app and add your V2Ray settings.", "Turn on the automatic options you like (connect with Wi-Fi, connect at Windows start).", "Use the internet as usual. The app handles the rest."], "who": "People who already use V2Ray and want it to run smoothly and automatically.", "w": [["VPN", "A private tunnel for your internet traffic, like a covered road."], ["V2Ray", "A tool that creates this private connection."], ["Split tunneling", "Choose which apps use the private tunnel and which go the normal way."], ["Hotspot sharing", "Share your PC's connection with your phone or other devices."]]}, "MediaMorph": {"kid": "It is a toolbox for photos and videos. Fix them, shrink them, change their type, or remove things you don't want, all in one app.", "eg": "A photo has a watermark you want to remove, and you also need it as a different file type. Open MediaMorph and do both in the same place.", "steps": ["Open MediaMorph and add your photo or video.", "Pick a tool: remove watermark, convert, enhance, crop or stream.", "Save the new file."], "who": "Anyone who edits photos and videos but doesn't want hard software.", "w": [["Watermark", "A logo or text printed over a photo or video."], ["Convert", "Change a file to another type, like turning a video into a different format."], ["Stream", "Play a video live without saving it first."]]}, "BoltShare": {"kid": "It is a fast delivery road between your phone and your computer. Put a file on one side and it arrives on the other.", "eg": "You took photos on your phone and want them on your laptop. Open Bolt Share, send them, and they arrive without cables.", "steps": ["Install Bolt Share on one device (a mobile app is also available).", "Choose the file you want to send.", "Pick the other device and send."], "who": "Anyone who moves files between phone, desktop and laptop."}, "AndroidDebloater": {"kid": "New phones come with apps you never asked for, like stickers on a new notebook that are hard to peel off. This app helps you peel them off.", "eg": "Your phone has many unwanted apps taking space. Pick them all in the list and remove them in one go from your Windows PC.", "steps": ["Install Android Debloater on your Windows PC and connect your phone.", "Select the unwanted apps from the list.", "Remove them. No root needed."], "who": "Android users who want a cleaner phone with more free space.", "w": [["Root", "A special unlock that gives full control of a phone. You do NOT need it here."], ["Bloatware", "Apps that came with the phone but you never use."]]}};
 function xs(p){var x=X[p[5]];if(!x)return"";return '<div class="kid"><b>In simple words</b><p>'+x.kid+'</p></div>'}
 function xe(p){var x=X[p[5]];if(!x)return"";var o='<h3>A real-life example</h3><p class="lg">'+x.eg+'</p><h3>How to use it</h3><ol class="steps">'+x.steps.map(function(s,i){return '<li style="--n:'+i+'">'+s+'</li>'}).join("")+'</ol>';if(x.who)o+='<h3>Who is it for?</h3><p class="lg">'+x.who+'</p>';if(x.w)o+='<h3>Hard words made easy</h3><ul>'+x.w.map(function(a,i){return '<li style="--n:'+i+'"><b>'+a[0]+'</b><span>'+a[1]+'</span></li>'}).join("")+'</ul>';return o}
-function openD(p){d.style.setProperty("--a",p[3]);
+function openD(p){d.style.setProperty("--a","#135ec7");
 d.innerHTML='<div class="dw"><button class="bk" id="bk">Back to all projects</button><div class="dh">'+logo(p)+'<div class="dt"><span class="t">'+pc(p)+'</span><h2>'+p[0]+'</h2><p>'+p[4]+'</p></div>'+btn(p," big")+'</div>'+xs(p)+'<h3>What it does</h3><p class="lg">'+p[6]+'</p><h3>Key features</h3><ul>'+p[7].map(function(x,i){var s=x.split("|");return '<li style="--n:'+i+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></li>'}).join("")+'</ul>'+xe(p)+'</div>';
 d.hidden=false;d.scrollTop=0;document.body.style.overflow="hidden";var b=document.getElementById("bk");b.onclick=closeD;b.focus()}
 var sy=0;try{history.scrollRestoration="manual"}catch(x){}
@@ -189,14 +188,15 @@ function route(){var h=location.hash.slice(1),p=P.filter(function(x){return sl(x
 window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
 document.addEventListener("keydown",function(k){if(k.key=="Escape"&&!d.hidden)closeD()});
 function sv(x){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'}
-var S=[["GitHub","@DinethPansiluW","https://github.com/dinethpansiluw","#a78bfa",GH],
-["LinkedIn","Dineth Pansilu","https://www.linkedin.com/in/dineth-pansilu","#3b82f6",sv('<path d="M4 9v11M4 4.5v.01M9 20v-6a3.5 3.5 0 017 0v6M9 9v11"/>')],
-["WhatsApp","@DinethPansiluW","https://wa.me/DinethPansiluW","#22c55e",sv('<path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.5 8.5 0 01-4-1z"/>')],
-["Facebook","@DinethPansiluW","https://www.facebook.com/DinethPansiluW","#4f7cff",sv('<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>')],
-["Telegram","@DinethPansiluW","https://t.me/DinethPansiluW","#38bdf8",sv('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>')],
-["Instagram","@DinethPansiluW","https://www.instagram.com/DinethPansiluW","#ec4899",sv('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>')]];
+var S=[["GitHub","@DinethPansiluW","https://github.com/dinethpansiluw","#135ec7",GH],
+["LinkedIn","@DinethPansiluW","https://www.linkedin.com/in/dineth-pansilu","#135ec7",sv('<path d="M4 9v11M4 4.5v.01M9 20v-6a3.5 3.5 0 017 0v6M9 9v11"/>')],
+["WhatsApp","@DinethPansiluW","https://wa.me/DinethPansiluW","#135ec7",'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'],
+["Facebook","@DinethPansiluW","https://www.facebook.com/DinethPansiluW","#135ec7",sv('<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>')],
+["Telegram","@DinethPansiluW","https://t.me/DinethPansiluW","#135ec7",sv('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>')],
+["Instagram","@DinethPansiluW","https://www.instagram.com/DinethPansiluW","#135ec7",sv('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>')]];
 var XI=sv('<path d="M7 17L17 7M8 7h9v9"/>');
 document.getElementById("sg").innerHTML=S.map(function(s){return '<a class="sl" style="--a:'+s[3]+'" target="_blank" rel="noopener" href="'+s[2]+'"><span class="si">'+s[4]+'</span><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div><span class="sx">'+XI+'</span></a>'}).join("");
 pop(".sl");
+var ms=document.getElementById("mast");function ts(){ms.classList.toggle("fr",window.pageYOffset>20)}window.addEventListener("scroll",ts,{passive:true});ts();
 route();
 </script></body></html>
